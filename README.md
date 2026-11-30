@@ -127,6 +127,10 @@ when the pinned copisteria commit changes) and ships them in the site's
 - `BASE_PATH` (set by the workflow to `/<repo>/`) is the site's path.
 - `VITE_MODELS_URL` (optional, at build time) loads the models from another
   host instead, e.g. if Pages refuses the 106 MB `copista-28m-trunk.onnx`.
+- Audience measurement: Google Tag Manager (`GTM-MXXT7WRK`, `src/analytics.js`) is loaded
+  only after the visitor accepts the banner; the choice is stored in `localStorage` and can
+  be changed from the footer. Scores and audio never go through it. Cross-origin isolation
+  may block the script: check the browser console after deploying.
 - Pages cannot send COOP/COEP headers; `public/coi-serviceworker.js` adds them
   (one automatic reload on the first visit) so ONNX Runtime can use threads.
 - Browsers keep the models in the Cache API under a name derived from
